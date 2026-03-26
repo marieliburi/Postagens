@@ -37,6 +37,16 @@ app.post('/add', function(req, res){
     })
 })
 
+app.get('/deletar/:id', function(req, res){
+    Post.destroy({where: {'id': req.params.id}}).then(function(){
+        console.log("Postagem deletada com sucesso!"),
+        res.redirect('/')
+    }).catch(function(erro){
+        res.send("Essa postagem não existe!")
+    })
+})
+
+
 
 app.listen(8081, function(){
     console.log("Servidor rodando com sucesso!");
